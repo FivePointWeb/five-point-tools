@@ -1,0 +1,5 @@
+.DS_Store
+.fuse_hidden*
+*.bak
+*.bak-*
+*.zip
