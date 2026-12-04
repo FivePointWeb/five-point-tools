@@ -299,7 +299,9 @@ function fpt_sc_years(): string {
 function fpt_sc_copyright(): string {
 	$name = trim( (string) fpt_si( 'si_legal_name' ) );
 	$name = '' !== $name ? $name : get_bloginfo( 'name' );
-	return '&copy; ' . esc_html( wp_date( 'Y' ) ) . ' ' . esc_html( $name ) . '. All rights reserved.';
+	// A legal name that already ends in a period ("Inc.", "Co.") does not get a second one.
+	$sep = '.' === substr( $name, -1 ) ? ' ' : '. ';
+	return '&copy; ' . esc_html( wp_date( 'Y' ) ) . ' ' . esc_html( $name ) . $sep . 'All rights reserved.';
 }
 
 function fpt_sc_gbp(): string {
