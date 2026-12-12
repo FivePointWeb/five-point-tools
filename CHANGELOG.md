@@ -2,6 +2,13 @@
 
 Five Point Tools is a WordPress plugin from Five Point Web Solutions (a must-use plugin before 1.4.0). Newest release first. Dates are when the release was approved and installed on the Starter site (5pws.dev).
 
+## 1.4.3 — 2026-12-12
+**Accessibility fixes** (new `includes/accessibility.php`; no settings or screen)
+- Fluent Forms radio and checkbox groups get a name: the wrapper holding the choices gets `role="radiogroup"` (radio) or `role="group"` (checkbox) and `aria-labelledby` pointing at the question, which Fluent prints as a label tied to nothing. Where the question is hidden, the field's label text is used as `aria-label`. Markup that doesn't match Fluent's shape is left unchanged. Checked against Fluent Forms 7.0.0, where the group markup is still commented out in Fluent's own code. WCAG 1.3.1.
+- Blocksy bylines read the author's name once: the avatar link, which Blocksy already keeps out of the tab order, gets `aria-hidden="true"` and its image empty alt. The alt is never emptied without hiding the link.
+- Each fix runs only through Fluent Forms' or Blocksy's own filter. Turn one off with `fpt_a11y_form_groups` or `fpt_a11y_byline_avatar` (return false).
+- Autocomplete on name and email fields isn't in the plugin: Fluent Forms 7.0 has its own Autocomplete setting per field.
+
 ## 1.4.2 — 2026-12-12
 - Added `readme.txt` (requires WordPress 6.7 and PHP 8.2, tested up to 7.2), so the Updates screen no longer says "Compatibility: Not tested". `Tested up to` added to the plugin header too.
 - The Updates screen shows the Five Point star (`assets/`) instead of the grey plug icon.

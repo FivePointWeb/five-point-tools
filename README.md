@@ -4,7 +4,7 @@ WordPress plugin from [Five Point Web Solutions](https://fivepointweb.com) for t
 
 ## Modules
 
-Manage under **Five Point Tools** in the admin menu. Each module except Avatars has an on/off switch on the Overview tab; a module that's off keeps its settings.
+Manage under **Five Point Tools** in the admin menu. Each module except Avatars and the accessibility fixes has an on/off switch on the Overview tab; a module that's off keeps its settings.
 
 | Module | What it does |
 | --- | --- |
@@ -12,6 +12,7 @@ Manage under **Five Point Tools** in the admin menu. Each module except Avatars 
 | **Cache Exclusions** | Sends GridPane's `do-not-cache: true` header on form pages, picked pages and URL paths; clears the page cache on save; "Check a page" tool. |
 | **Icons** | Registers every `.svg` in `wp-content/uploads/fp-icons/` as a **Site Icons** collection for the core Icon block. Needs WordPress 7.1+. |
 | **Avatars** | On sites with MB User Avatar, gives URL-based avatars (Blocksy bylines, REST API) the user's custom picture. No settings. |
+| **Accessibility fixes** | Names Fluent Forms radio and checkbox groups for screen readers, and stops Blocksy bylines reading the author's name twice. No settings; turn either off with the `fpt_a11y_form_groups` or `fpt_a11y_byline_avatar` filter. |
 
 Full reference: `05-starter-site-spec.md` §4 in the Five Point Site Builds project.
 
