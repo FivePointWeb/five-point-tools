@@ -46,11 +46,11 @@ function fpt_a11y_form_group( $html, $data = array(), $form = null ) {
 		return $html;
 	}
 
-	$type = isset( $data['attributes']['type'] ) ? $data['attributes']['type'] : '';
-	if ( '' === $type && isset( $data['element'] ) ) {
-		$type = 'input_radio' === $data['element'] ? 'radio' : 'checkbox';
-	}
-	$role = 'radio' === $type ? 'radiogroup' : 'group';
+	// Fluent Forms 7.0 passes the field markup in place of the field data on this
+	// filter (its Checkable component reassigns $data before the call), so the
+	// type comes from the markup: radio inputs make a radio group.
+	$data = is_array( $data ) ? $data : array();
+	$role = preg_match( '/<input\b[^>]*\btype\s*=\s*["\']?radio\b/i', $html ) ? 'radiogroup' : 'group';
 
 	// Pass 1: find the question's label (inside the label wrapper, before the choices).
 	$p        = new WP_HTML_Tag_Processor( $html );
