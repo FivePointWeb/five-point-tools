@@ -2,6 +2,9 @@
 
 Five Point Tools is a WordPress plugin from Five Point Web Solutions (a must-use plugin before 1.4.0). Newest release first. Dates are when the release was approved and installed on the Starter site (5pws.dev).
 
+## 1.4.4 — 2026-12-12
+- Fix: Fluent Forms radio groups got `role="group"` instead of `role="radiogroup"`. Fluent Forms 7.0 passes the field's markup instead of its data to `fluentform/rendering_field_html_input_radio`, so the type is now read from the markup (radio inputs make a radio group). The question was already announced; screen readers now also say it's a radio group. Found checking 1.4.3 on cleverclutch.com.
+
 ## 1.4.3 — 2026-12-12
 **Accessibility fixes** (new `includes/accessibility.php`; no settings or screen)
 - Fluent Forms radio and checkbox groups get a name: the wrapper holding the choices gets `role="radiogroup"` (radio) or `role="group"` (checkbox) and `aria-labelledby` pointing at the question, which Fluent prints as a label tied to nothing. Where the question is hidden, the field's label text is used as `aria-label`. Markup that doesn't match Fluent's shape is left unchanged. Checked against Fluent Forms 7.0.0, where the group markup is still commented out in Fluent's own code. WCAG 1.3.1.
