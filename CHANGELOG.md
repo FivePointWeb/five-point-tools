@@ -1,0 +1,36 @@
+# Changelog
+
+Five Point Tools is a must-use plugin from Five Point Web Solutions. Newest release first. Dates are when the release was approved and installed on the Starter site (5pws.dev).
+
+## 1.3.1 — 2026-12-11
+**Custom avatars by URL**
+- New `five-point-tools/avatars.php`: one `pre_get_avatar_data` filter. When a user has an MB User Avatar picture (user meta `mbua_avatar`), anything that asks WordPress for the avatar URL (`get_avatar_url()`, the REST API's `avatar_urls`, Blocksy's byline) gets that picture at the `thumbnail` size instead of the Gravatar. Works out the user from an ID, user, post, comment or email.
+- Acts only while MB User Avatar is running. Steps aside when another filter already set a URL, the default avatar is forced, the user has no picture or its file is gone. A site can force it on or off with the `fpt_custom_avatars` filter.
+- No settings, screen or module switch.
+- Limits: sizes larger than the thumbnail still get the thumbnail; MB User Avatar's own `get_avatar()` tag still loads the full-size upload.
+- Found on cleverclutch.com, where the blog byline showed the Gravatar.
+
+## 1.3.0 — 2026-12-04
+**Icons module**
+- New `five-point-tools/icons.php` ("Icons", admins, on by default). Registers a **Site Icons** collection (`fp`) and every `.svg` in `wp-content/uploads/fp-icons/` as `fp/<file name>` for the core Icon block, using `wp_register_icon_collection()` and `wp_register_icon()`. Needs WordPress 7.1; does nothing while the folder is empty.
+- The Icons tab previews each icon, flags files WordPress would change and lists file names it refuses.
+- Icons are single-color and fill-only (WordPress keeps only `<svg>`, `<path>` and `<polygon>`); color, size, border and padding come from the Icon block. Prep stroke icons with `fp-icon-prep.py` first.
+
+## 1.2.1 — 2026-12-04
+- Fix: `[fp_copyright]` (shortcode and block) printed two periods when the legal name ends in one ("Inc.."). Found on the VanNatta Public Relations build.
+
+## 1.2.0 — 2026-10-05
+- New `[fp_stat]` shortcode (by position `n="2"` or `label="…"`; `show="label"` prints the label) and a **Single Stat** block variation. Plain text, so it fits inside sentences and custom stat cards.
+- This is the code first imported to this repo. It was briefly labeled 0.12.0 (2026-11-23); numbering went back to 1.x with 1.2.1.
+
+## 1.1.1 — 2026-10-05
+- `[fp_address]` (Google Maps) and `[fp_gbp]` links no longer open in a new tab (accessibility).
+
+## 1.1.0 — 2026-10-05
+- Site Info blocks: a "Five Point Tools" inserter section with one block per output (Phone, Phone 2, Email, Address, Mailing Address, Hours, Legal Name, Service Area, Licenses, Years in Business, Copyright, Primary and Secondary Button, Google Business Profile, Stats, Announcement). Server-rendered with a live editor preview.
+- Primary button output also carries `wp-element-button`.
+
+## 1.0.0 — 2026-10-05
+- First release, replacing the Meta Box settings pages and MB Views on the Starter. Admin screen with Overview, Site Info and Cache Exclusions tabs; per-module switches; shortcode reference.
+- **Site Info:** business details in the `site_info` option, output with `[fp_…]` shortcodes.
+- **Cache Exclusions:** sends GridPane's `do-not-cache: true` header for chosen pages, URL paths and pages with a Fluent Form (plus a Gravity Forms switch and an "Other shortcodes" list); clears the page cache when settings change; cache status, clear-cache button and "Check a page" tool.
