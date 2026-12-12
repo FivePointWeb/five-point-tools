@@ -3,7 +3,7 @@
  * Plugin Name:       Five Point Tools
  * Plugin URI:        https://github.com/FivePointWeb/five-point-tools
  * Description:       Required for this site: Site Info shortcodes and blocks, cache rules and site icons stop working if it's deactivated or deleted. Managed by Five Point Web Solutions; manage under Five Point Tools in the admin menu.
- * Version:           1.4.0
+ * Version:           1.4.1
  * Requires at least: 6.7
  * Requires PHP:      8.2
  * Author:            Five Point Web Solutions
@@ -31,7 +31,7 @@ if ( defined( 'FPT_VERSION' ) ) {
 	return;
 }
 
-define( 'FPT_VERSION', '1.4.0' );
+define( 'FPT_VERSION', '1.4.1' );
 define( 'FPT_FILE', __FILE__ );
 define( 'FPT_DIR', __DIR__ . '/includes/' );
 define( 'FPT_URL', plugin_dir_url( __FILE__ ) . 'includes/' );

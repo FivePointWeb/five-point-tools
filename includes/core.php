@@ -161,7 +161,7 @@ function fpt_render_overview() {
 		<tbody>
 			<tr><th scope="row">Version</th><td><?php echo esc_html( FPT_VERSION ); ?></td></tr>
 			<tr><th scope="row">Installed as</th><td>Plugin (<code>wp-content/plugins/five-point-tools/</code>), updated from GitHub releases like any other plugin. Turn modules off here, not by deactivating the plugin: deactivating it stops every module at once.</td></tr>
-			<tr><th scope="row">Support</th><td>Five Point Web Solutions · <a href="https://fivepointweb.com/support/" target="_blank" rel="noopener">fivepointweb.com/support</a></td></tr>
+			<tr><th scope="row">Support</th><td>Five Point Web Solutions · <a href="https://fivepointweb.com/support/">fivepointweb.com/support</a></td></tr>
 		</tbody>
 	</table>
 	<?php

@@ -2,6 +2,10 @@
 
 Five Point Tools is a WordPress plugin from Five Point Web Solutions (a must-use plugin before 1.4.0). Newest release first. Dates are when the release was approved and installed on the Starter site (5pws.dev).
 
+## 1.4.1 — 2026-12-12
+- The Support link on the Overview tab opens in the same tab (accessibility baseline: nothing opens in a new tab).
+- First release delivered through the plugin's own update check.
+
 ## 1.4.0 — 2026-12-12
 **Now a regular plugin with updates**
 - Installs in `wp-content/plugins/five-point-tools/` and updates from this repo's GitHub releases, so updates show in WordPress and MainWP like any other plugin. Uses the bundled Plugin Update Checker 5.7 (MIT) and installs the `five-point-tools-X.Y.Z.zip` attached to each release.
