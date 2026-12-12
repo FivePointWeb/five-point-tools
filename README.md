@@ -4,7 +4,7 @@ WordPress plugin from [Five Point Web Solutions](https://fivepointweb.com) for t
 
 ## Modules
 
-Manage under **Five Point Tools** in the admin menu. Each module except Avatars has an on/off switch on the Overview tab; a module that's off keeps its settings.
+Manage under **Five Point Tools** in the admin menu. Each module except Avatars and the accessibility fixes has an on/off switch on the Overview tab; a module that's off keeps its settings.
 
 | Module | What it does |
 | --- | --- |
@@ -12,6 +12,7 @@ Manage under **Five Point Tools** in the admin menu. Each module except Avatars 
 | **Cache Exclusions** | Sends GridPane's `do-not-cache: true` header on form pages, picked pages and URL paths; clears the page cache on save; "Check a page" tool. |
 | **Icons** | Registers every `.svg` in `wp-content/uploads/fp-icons/` as a **Site Icons** collection for the core Icon block. Needs WordPress 7.1+. |
 | **Avatars** | On sites with MB User Avatar, gives URL-based avatars (Blocksy bylines, REST API) the user's custom picture. No settings. |
+| **Accessibility fixes** | Names Fluent Forms radio and checkbox groups for screen readers, and stops Blocksy bylines reading the author's name twice. No settings; turn either off with the `fpt_a11y_form_groups` or `fpt_a11y_byline_avatar` filter. |
 
 Full reference: `05-starter-site-spec.md` §4 in the Five Point Site Builds project.
 
@@ -32,6 +33,18 @@ Each site checks this repo's releases and shows an update like any other plugin,
 **Moving from the old must-use copy (1.3.1 and earlier):** install and activate 1.4.0 first (it stays idle and shows a notice while the old copy is loaded), then move `mu-plugins/five-point-tools.php` and `mu-plugins/five-point-tools/` to `mu-plugins/_to_delete/`. Settings are kept.
 
 ## Releasing
+
+Every release starts with a dependency review. We lean toward the plugins and themes we build on: when one of them gains a feature that does what our code does, our code comes out.
+
+| Our code | Depends on | Check each release |
+| --- | --- | --- |
+| Cache Exclusions | GridPane, Nginx Helper | still the `do-not-cache` header and the purge action; any native per-page exclusion |
+| Icons | WordPress icon registry (7.1+) | which SVG shapes the registry keeps; whether core registers a folder or adds an upload screen |
+| Avatars | MB User Avatar | whether it now filters `pre_get_avatar_data` itself |
+| Accessibility fixes | Fluent Forms, Blocksy | whether Fluent names radio and checkbox groups itself (its fieldset markup was commented out in 7.0.0); whether Blocksy's byline hides the avatar link |
+| Site Info | Blocksy, WordPress | whether Blocksy Dynamic Data or core can read and print these fields |
+
+Record what was checked, and the versions, in the CHANGELOG entry.
 
 1. Work on a branch. Bump the version in **both** places in `five-point-tools.php` (the `Version:` header and `FPT_VERSION`), set `Stable tag` in `readme.txt`, and add an entry at the top of `CHANGELOG.md`. After a new WordPress release, update `Tested up to` in both the header and `readme.txt`.
 2. Test on 5pws.dev.

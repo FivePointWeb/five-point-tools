@@ -144,11 +144,15 @@ function fpt_ic_check( string $name, string $path ): array {
 		}
 	}
 	if ( $lost_tags ) {
-		$notes[] = 'WordPress removes ' . implode( ', ', $lost_tags ) . '. Only <path> and <polygon> shapes are kept.';
+		$kept    = array_diff( array_keys( $after['tags'] ), array( 'svg' ) );
+		$notes[] = 'WordPress removes ' . implode( ', ', $lost_tags ) . '.' . ( $kept ? ' It keeps <' . implode( '>, <', $kept ) . '> in this file.' : '' ) . ' Convert other shapes to paths first.';
 	}
 
+	// Shapes WordPress keeps in this file: path and polygon on 7.1; 7.2 also keeps rect and circle.
+	$shapes = array_diff( array_keys( $after['tags'] ), array( 'svg' ) );
+
 	$lost_attrs = array();
-	foreach ( array( 'svg', 'path', 'polygon' ) as $tag ) {
+	foreach ( array_merge( array( 'svg' ), $shapes ) as $tag ) {
 		foreach ( array_keys( $before['attrs'][ $tag ] ?? array() ) as $attr ) {
 			$matters = 'svg' !== $tag || 'fill' === $attr || 'style' === $attr || 0 === strpos( $attr, 'stroke' );
 			if ( $matters && empty( $after['attrs'][ $tag ][ $attr ] ) ) {
@@ -161,7 +165,7 @@ function fpt_ic_check( string $name, string $path ): array {
 	}
 
 	$fixed = array();
-	foreach ( array( 'path', 'polygon' ) as $tag ) {
+	foreach ( $shapes as $tag ) {
 		foreach ( $after['fills'][ $tag ] ?? array() as $fill ) {
 			if ( 'currentcolor' !== $fill && 'none' !== $fill ) {
 				$fixed[ $fill ] = true;
