@@ -1,6 +1,14 @@
 # Changelog
 
-Five Point Tools is a must-use plugin from Five Point Web Solutions. Newest release first. Dates are when the release was approved and installed on the Starter site (5pws.dev).
+Five Point Tools is a WordPress plugin from Five Point Web Solutions (a must-use plugin before 1.4.0). Newest release first. Dates are when the release was approved and installed on the Starter site (5pws.dev).
+
+## 1.4.0 — 2026-12-12
+**Now a regular plugin with updates**
+- Installs in `wp-content/plugins/five-point-tools/` and updates from this repo's GitHub releases, so updates show in WordPress and MainWP like any other plugin. Uses the bundled Plugin Update Checker 5.7 (MIT) and installs the `five-point-tools-X.Y.Z.zip` attached to each release.
+- The module files moved from `five-point-tools/` to `includes/`. The editor script for the Site Info blocks now loads from the plugin's own URL (it pointed at `mu-plugins`).
+- Plugin header: requires WordPress 6.7 and PHP 8.2; `Update URI` set so a wordpress.org plugin of the same name can't replace it. The description warns that deactivating it stops Site Info, cache rules and icons.
+- If an older copy is still loaded from `mu-plugins`, this plugin stays idle and shows an admin notice until the old copy is moved out, so both can sit side by side during the move.
+- Overview tab: "Installed as" updated.
 
 ## 1.3.1 — 2026-12-11
 **Custom avatars by URL**
@@ -8,7 +16,6 @@ Five Point Tools is a must-use plugin from Five Point Web Solutions. Newest rele
 - Acts only while MB User Avatar is running. Steps aside when another filter already set a URL, the default avatar is forced, the user has no picture or its file is gone. A site can force it on or off with the `fpt_custom_avatars` filter.
 - No settings, screen or module switch.
 - Limits: sizes larger than the thumbnail still get the thumbnail; MB User Avatar's own `get_avatar()` tag still loads the full-size upload.
-- Found on cleverclutch.com, where the blog byline showed the Gravatar.
 
 ## 1.3.0 — 2026-12-04
 **Icons module**
@@ -17,7 +24,7 @@ Five Point Tools is a must-use plugin from Five Point Web Solutions. Newest rele
 - Icons are single-color and fill-only (WordPress keeps only `<svg>`, `<path>` and `<polygon>`); color, size, border and padding come from the Icon block. Prep stroke icons with `fp-icon-prep.py` first.
 
 ## 1.2.1 — 2026-12-04
-- Fix: `[fp_copyright]` (shortcode and block) printed two periods when the legal name ends in one ("Inc.."). Found on the VanNatta Public Relations build.
+- Fix: `[fp_copyright]` (shortcode and block) printed two periods when the legal name ends in one ("Inc..").
 
 ## 1.2.0 — 2026-10-05
 - New `[fp_stat]` shortcode (by position `n="2"` or `label="…"`; `show="label"` prints the label) and a **Single Stat** block variation. Plain text, so it fits inside sentences and custom stat cards.

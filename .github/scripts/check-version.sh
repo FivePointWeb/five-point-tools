@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Run from the repo root.
 # Confirms the plugin header, FPT_VERSION and the newest CHANGELOG entry agree.
 # Optional first argument: an expected version (e.g. the release tag without "v").
 set -euo pipefail

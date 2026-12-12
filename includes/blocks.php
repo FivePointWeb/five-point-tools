@@ -50,7 +50,7 @@ add_action(
 		}
 		wp_register_script(
 			'fpt-blocks',
-			WPMU_PLUGIN_URL . '/five-point-tools/blocks.js',
+			FPT_URL . 'blocks.js',
 			array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-server-side-render' ),
 			FPT_VERSION,
 			true

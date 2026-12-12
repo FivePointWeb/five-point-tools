@@ -1,6 +1,6 @@
 # Five Point Tools
 
-Must-use WordPress plugin from [Five Point Web Solutions](https://fivepointweb.com). It ships on the Five Point Starter site (5pws.dev), so every site cloned from it has it. Private; not for distribution.
+WordPress plugin from [Five Point Web Solutions](https://fivepointweb.com) for the sites we build and manage. It ships on the Five Point Starter site, so every site cloned from it has it. The code is public so sites can fetch updates; it isn't meant for use outside Five Point sites, and we don't offer support for it elsewhere.
 
 ## Modules
 
@@ -19,15 +19,17 @@ Full reference: `05-starter-site-spec.md` §4 in the Five Point Site Builds proj
 
 - WordPress 7.1 or later (the Icons module does nothing on older versions)
 - PHP 8.2 or later
-- No plugin dependencies
+- No plugin dependencies (bundles [Plugin Update Checker](https://github.com/YahnisElsts/plugin-update-checker), MIT, in `vendor/`)
 
-## Install or update
+## Install
 
-1. Download `five-point-tools-X.Y.Z.zip` from the [latest release](../../releases/latest) (the attached file, not "Source code").
-2. Unzip it into `wp-content/mu-plugins/`, so you have `mu-plugins/five-point-tools.php` and `mu-plugins/five-point-tools/`.
-3. Updating: move the old files to `mu-plugins/_to_delete/fpt-<old version>/` first, then copy in the new ones.
+Download `five-point-tools-X.Y.Z.zip` from the [latest release](../../releases/latest) (the attached file, not "Source code"), upload it under **Plugins → Add New → Upload Plugin** and activate it.
 
-Must-use plugins load on every request and can't be turned off from the Plugins screen, so test every change on 5pws.dev before it goes anywhere else.
+## Updates
+
+Each site checks this repo's releases and shows an update like any other plugin, so updates run from **Dashboard → Updates** or MainWP. Don't deactivate the plugin to switch something off: use the module switches on the Overview tab.
+
+**Moving from the old must-use copy (1.3.1 and earlier):** install and activate 1.4.0 first (it stays idle and shows a notice while the old copy is loaded), then move `mu-plugins/five-point-tools.php` and `mu-plugins/five-point-tools/` to `mu-plugins/_to_delete/`. Settings are kept.
 
 ## Releasing
 
@@ -35,8 +37,8 @@ Must-use plugins load on every request and can't be turned off from the Plugins 
 2. Test on 5pws.dev.
 3. Open a pull request. The **Checks** job lints every PHP file and confirms the three version numbers match.
 4. Merge with **Create a merge commit**.
-5. Publish a release tagged `vX.Y.Z` (Release label: Latest). GitHub builds the install zip and attaches it to the release.
+5. Publish a release tagged `vX.Y.Z` (Release label: Latest). GitHub builds the install zip and attaches it to the release; within about 12 hours every site shows the update (sooner with **Check for updates** on the Plugins screen).
 6. Save that zip to iCloud `Claude/Five Point Site Builds/Five Point Tools/releases/` and lock it in Finder.
-7. Log the install in `07-starter-changelog.md`.
+7. Update 5pws.dev first, then the client sites through MainWP. Log it in `07-starter-changelog.md`.
 
 Versions follow `MAJOR.MINOR.PATCH`: patch for fixes, minor for new features or modules.
