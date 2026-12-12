@@ -34,6 +34,18 @@ Each site checks this repo's releases and shows an update like any other plugin,
 
 ## Releasing
 
+Every release starts with a dependency review. We lean toward the plugins and themes we build on: when one of them gains a feature that does what our code does, our code comes out.
+
+| Our code | Depends on | Check each release |
+| --- | --- | --- |
+| Cache Exclusions | GridPane, Nginx Helper | still the `do-not-cache` header and the purge action; any native per-page exclusion |
+| Icons | WordPress icon registry (7.1+) | which SVG shapes the registry keeps; whether core registers a folder or adds an upload screen |
+| Avatars | MB User Avatar | whether it now filters `pre_get_avatar_data` itself |
+| Accessibility fixes | Fluent Forms, Blocksy | whether Fluent names radio and checkbox groups itself (its fieldset markup was commented out in 7.0.0); whether Blocksy's byline hides the avatar link |
+| Site Info | Blocksy, WordPress | whether Blocksy Dynamic Data or core can read and print these fields |
+
+Record what was checked, and the versions, in the CHANGELOG entry.
+
 1. Work on a branch. Bump the version in **both** places in `five-point-tools.php` (the `Version:` header and `FPT_VERSION`), set `Stable tag` in `readme.txt`, and add an entry at the top of `CHANGELOG.md`. After a new WordPress release, update `Tested up to` in both the header and `readme.txt`.
 2. Test on 5pws.dev.
 3. Open a pull request. The **Checks** job lints every PHP file and confirms the three version numbers match.

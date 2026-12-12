@@ -9,6 +9,11 @@ Five Point Tools is a WordPress plugin from Five Point Web Solutions (a must-use
 - Each fix runs only through Fluent Forms' or Blocksy's own filter. Turn one off with `fpt_a11y_form_groups` or `fpt_a11y_byline_avatar` (return false).
 - Autocomplete on name and email fields isn't in the plugin: Fluent Forms 7.0 has its own Autocomplete setting per field.
 
+**Dependency review** (checked for this release): Fluent Forms 7.0.0 (no group naming of its own; autocomplete is now a native setting), Blocksy 2.1.65 (byline unchanged), MB User Avatar 1.0.2 (still only `pre_get_avatar`, so Avatars stays), WordPress 7.2 (still no folder registration, so Icons stays; its cleaner now keeps `<rect>` and `<circle>`), Nginx Helper 9.9.10 (unchanged).
+
+**Icons**
+- The Icons tab no longer assumes WordPress keeps only `<path>` and `<polygon>`. WordPress 7.2 also keeps `<rect>` and `<circle>`, so the tab now names the shapes WordPress kept in each file and checks those for removed settings and fixed colors too.
+
 ## 1.4.2 — 2026-12-12
 - Added `readme.txt` (requires WordPress 6.7 and PHP 8.2, tested up to 7.2), so the Updates screen no longer says "Compatibility: Not tested". `Tested up to` added to the plugin header too.
 - The Updates screen shows the Five Point star (`assets/`) instead of the grey plug icon.
