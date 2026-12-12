@@ -2,6 +2,10 @@
 
 Five Point Tools is a WordPress plugin from Five Point Web Solutions (a must-use plugin before 1.4.0). Newest release first. Dates are when the release was approved and installed on the Starter site (5pws.dev).
 
+## 1.4.2 — 2026-12-12
+- Added `readme.txt` (requires WordPress 6.7 and PHP 8.2, tested up to 7.2), so the Updates screen no longer says "Compatibility: Not tested". `Tested up to` added to the plugin header too.
+- The Updates screen shows the Five Point star (`assets/`) instead of the grey plug icon.
+
 ## 1.4.1 — 2026-12-12
 - The Support link on the Overview tab opens in the same tab (accessibility baseline: nothing opens in a new tab).
 - First release delivered through the plugin's own update check.

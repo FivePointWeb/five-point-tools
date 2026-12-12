@@ -33,7 +33,7 @@ Each site checks this repo's releases and shows an update like any other plugin,
 
 ## Releasing
 
-1. Work on a branch. Bump the version in **both** places in `five-point-tools.php` (the `Version:` header and `FPT_VERSION`) and add an entry at the top of `CHANGELOG.md`.
+1. Work on a branch. Bump the version in **both** places in `five-point-tools.php` (the `Version:` header and `FPT_VERSION`), set `Stable tag` in `readme.txt`, and add an entry at the top of `CHANGELOG.md`. After a new WordPress release, update `Tested up to` in both the header and `readme.txt`.
 2. Test on 5pws.dev.
 3. Open a pull request. The **Checks** job lints every PHP file and confirms the three version numbers match.
 4. Merge with **Create a merge commit**.

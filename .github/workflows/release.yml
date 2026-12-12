@@ -25,6 +25,6 @@ jobs:
         run: |
           VERSION="${TAG#v}"
           ZIP="five-point-tools-${VERSION}.zip"
-          git archive --format=zip --prefix=five-point-tools/ -o "$ZIP" HEAD five-point-tools.php includes vendor
+          git archive --format=zip --prefix=five-point-tools/ -o "$ZIP" HEAD five-point-tools.php readme.txt includes vendor
           unzip -l "$ZIP"
           gh release upload "$TAG" "$ZIP" --clobber
