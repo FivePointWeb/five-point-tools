@@ -11,6 +11,7 @@ Manage under **Five Point Tools** in the admin menu. Each module except Avatars 
 | **Site Info** | Business details (phone, address, hours, stats, CTAs, announcement…) entered once and output with `[fp_…]` shortcodes or blocks under **Five Point Tools** in the inserter. Editors can edit. |
 | **Cache Exclusions** | Sends GridPane's `do-not-cache: true` header on form pages, picked pages and URL paths; clears the page cache on save; "Check a page" tool. |
 | **Icons** | Registers every `.svg` in `wp-content/uploads/fp-icons/` as a **Site Icons** collection for the core Icon block. Needs WordPress 7.1+. |
+| **Schema Extras** | Adds what Slim SEO free leaves out of its structured data: a fuller Organization (with the logo Slim SEO skips on most sites), the founder as a Person, the real author name on posts, Service and Offers on a pricing page, FAQPage from Details blocks. Settings in the `fp_schema_extras` option (set by Five Point); the **Schema** tab shows what's set. Idle without Slim SEO, with Slim SEO Pro, or with no settings. |
 | **Avatars** | On sites with MB User Avatar, gives URL-based avatars (Blocksy bylines, REST API) the user's custom picture. No settings. |
 | **Accessibility fixes** | Names Fluent Forms radio and checkbox groups for screen readers, and stops Blocksy bylines reading the author's name twice. No settings; turn either off with the `fpt_a11y_form_groups` or `fpt_a11y_byline_avatar` filter. |
 
@@ -20,7 +21,7 @@ Full reference: `05-starter-site-spec.md` §4 in the Five Point Site Builds proj
 
 - WordPress 7.1 or later (the Icons module does nothing on older versions)
 - PHP 8.2 or later
-- No plugin dependencies (bundles [Plugin Update Checker](https://github.com/YahnisElsts/plugin-update-checker), MIT, in `vendor/`)
+- No required plugins. Schema Extras works with Slim SEO (free) and does nothing without it. Bundles [Plugin Update Checker](https://github.com/YahnisElsts/plugin-update-checker), MIT, in `vendor/`
 
 ## Install
 
@@ -42,6 +43,7 @@ Every release starts with a dependency review. We lean toward the plugins and th
 | Icons | WordPress icon registry (7.1+) | which SVG shapes the registry keeps; whether core registers a folder or adds an upload screen |
 | Avatars | MB User Avatar | whether it now filters `pre_get_avatar_data` itself |
 | Accessibility fixes | Fluent Forms, Blocksy | whether Fluent names radio and checkbox groups itself (its fieldset markup was commented out in 7.0.0); whether Blocksy's byline hides the avatar link |
+| Schema Extras | Slim SEO (free) | still the `slim_seo_schema_organization`, `slim_seo_schema_author` and `slim_seo_schema_graph` filters, the Organization and Person `@id` formats, and the graph keyed by context; whether `Manager::add_logo_schema()` still needs an integer ID (once fixed, our logo fallback goes idle by itself and can be removed); whether free now outputs any of these pieces |
 | Site Info | Blocksy, WordPress | whether Blocksy Dynamic Data or core can read and print these fields |
 
 Record what was checked, and the versions, in the CHANGELOG entry.

@@ -2,6 +2,17 @@
 
 Five Point Tools is a WordPress plugin from Five Point Web Solutions (a must-use plugin before 1.4.0). Newest release first. Dates are when the release was approved and installed on the Starter site (5pws.dev).
 
+## 1.5.0 — 2026-12-15
+**Schema Extras** (new module, `includes/schema-extras.php`, switch on the Overview tab, on by default)
+- Adds what Slim SEO free leaves out of its structured data: Organization description, slogan, email, founding date, area served, social profiles, founder and parent company; the founder as a Person (same `@id` Slim SEO gives that user, so posts and pages point at one person); the real author name on posts, with the display name kept as `alternateName` (the byline doesn't change); a Service with monthly and annual Offers on one pricing page; FAQPage built from the rendered Details blocks of listed pages, synced patterns included.
+- Organization logo fallback: Slim SEO 4.11.8 skips the logo unless the saved ID is an integer, and WordPress returns it as a string, so most sites have no logo. The module adds the configured logo only when Slim SEO's Organization has none, so it goes idle by itself once Slim SEO fixes this.
+- Settings live in the `fp_schema_extras` option, set by Five Point (Novamira) for now. The **Schema** tab is read-only: what's set, whether the logo comes from Slim SEO or the fallback, and test links for each configured page.
+- Does nothing without Slim SEO, while Slim SEO Pro is active (its own schema settings take over), while Slim SEO's Schema feature is off, or while the option is empty. Each piece does nothing without its own settings.
+- From the spec's reference code: FAQPage `isPartOf` now uses Slim SEO's own WebPage `@id` (built from its canonical URL) instead of rebuilding it from the permalink.
+- Known limit: a Details block inside an FAQ answer cuts that answer short.
+
+**Dependency review** (checked for this release, on 5pws.dev and cleverclutch.com): Slim SEO 4.11.8 (newest; filters, `@id` formats and the graph keyed by context as above; the `is_int()` logo check is unchanged and no changelog entry mentions it), Fluent Forms 7.0.0 and Fluent Forms Pro 7.0.0/7.0.1 (Pro 7.0.1 is a compatibility update for Fluent Forms 7.0.1, which no site runs yet, and doesn't touch the radio and checkbox filters; recheck the accessibility fix when 7.0.1 lands), Blocksy 2.1.65 (unchanged since 1.4.3), MB User Avatar 1.0.2 (unchanged), WordPress 7.2 (unchanged), Nginx Helper 9.9.10 (unchanged).
+
 ## 1.4.4 — 2026-12-12
 - Fix: Fluent Forms radio groups got `role="group"` instead of `role="radiogroup"`. Fluent Forms 7.0 passes the field's markup instead of its data to `fluentform/rendering_field_html_input_radio`, so the type is now read from the markup (radio inputs make a radio group). The question was already announced; screen readers now also say it's a radio group. Found checking 1.4.3 on cleverclutch.com.
 
