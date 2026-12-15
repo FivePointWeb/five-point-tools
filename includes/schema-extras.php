@@ -413,7 +413,7 @@ function fpt_se_render() {
 	} elseif ( ! empty( $org['logo'] ) ) {
 		$rows['Logo'] = $slim_why . ', so this module adds it: <a href="' . esc_url( $org['logo'] ) . '">' . esc_html( wp_basename( $org['logo'] ) ) . '</a>';
 	} else {
-		$rows['Logo'] = 'Missing: ' . lcfirst( $slim_why ) . ' and no fallback logo is set.';
+		$rows['Logo'] = 'Missing: ' . $slim_why . ', and no fallback logo is set.';
 	}
 
 	$user = empty( $person['user_id'] ) ? false : get_userdata( (int) $person['user_id'] );
