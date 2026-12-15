@@ -1,10 +1,10 @@
 === Five Point Tools ===
 Contributors: fivepointweb
-Tags: business info, cache, icons
+Tags: business info, cache, icons, schema
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.4.4
+Stable tag: 1.5.0
 License: Proprietary
 
 Site tools for websites built and managed by Five Point Web Solutions.
@@ -17,6 +17,7 @@ Required for this site: Site Info shortcodes and blocks, cache rules and site ic
 * **Cache Exclusions:** keeps form pages and chosen pages out of the GridPane page cache.
 * **Icons:** adds this site's own icons to the Icon block.
 * **Avatars:** shows custom profile pictures from MB User Avatar wherever WordPress asks for an avatar.
+* **Schema Extras:** adds business details, the founder, plans and prices, and FAQs to Slim SEO's structured data.
 * **Accessibility fixes:** names Fluent Forms radio and checkbox groups for screen readers, and stops Blocksy bylines reading the author's name twice.
 
 Support: https://fivepointweb.com/support/
