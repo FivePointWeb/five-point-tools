@@ -2,6 +2,9 @@
 
 Five Point Tools is a WordPress plugin from Five Point Web Solutions (a must-use plugin before 1.4.0). Newest release first. Dates are when the release was approved and installed on the Starter site (5pws.dev).
 
+## 1.5.1 — 2026-12-15
+- Schema tab: the Logo row now says whether Slim SEO has no logo to use (no custom logo or site icon set) or skips the one that's set (its `is_int()` check). 1.5.0 blamed the `is_int()` check in both cases. Status text only; the structured data is unchanged. Found in the 1.5.0 live check on 5pws.dev.
+
 ## 1.5.0 — 2026-12-15
 **Schema Extras** (new module, `includes/schema-extras.php`, switch on the Overview tab, on by default)
 - Adds what Slim SEO free leaves out of its structured data: Organization description, slogan, email, founding date, area served, social profiles, founder and parent company; the founder as a Person (same `@id` Slim SEO gives that user, so posts and pages point at one person); the real author name on posts, with the display name kept as `alternateName` (the byline doesn't change); a Service with monthly and annual Offers on one pricing page; FAQPage built from the rendered Details blocks of listed pages, synced patterns included.
