@@ -404,12 +404,16 @@ function fpt_se_render() {
 		? esc_html( implode( ', ', array_diff( $org_keys, array( 'founder_is_person', 'parent' ) ) ) ) . ( empty( $org['parent']['name'] ) ? '' : esc_html( ', parent: ' . $org['parent']['name'] ) )
 		: 'Not set.';
 
+	$logo_id   = ( current_theme_supports( 'custom-logo' ) && has_custom_logo() ) ? get_theme_mod( 'custom_logo' ) : get_option( 'site_icon' );
+	$slim_why  = empty( $logo_id )
+		? 'Slim SEO has no logo to use (no custom logo or site icon is set)'
+		: 'Slim SEO skips the logo on this site (its <code>is_int()</code> check fails on the saved logo ID)';
 	if ( fpt_se_slim_logo_works() ) {
 		$rows['Logo'] = 'Slim SEO adds its own logo, so the fallback isn&rsquo;t used.';
 	} elseif ( ! empty( $org['logo'] ) ) {
-		$rows['Logo'] = 'Slim SEO skips the logo on this site (its <code>is_int()</code> check fails on the saved logo ID), so this module adds it: <a href="' . esc_url( $org['logo'] ) . '">' . esc_html( wp_basename( $org['logo'] ) ) . '</a>';
+		$rows['Logo'] = $slim_why . ', so this module adds it: <a href="' . esc_url( $org['logo'] ) . '">' . esc_html( wp_basename( $org['logo'] ) ) . '</a>';
 	} else {
-		$rows['Logo'] = 'Missing: Slim SEO skips the logo on this site and no fallback logo is set.';
+		$rows['Logo'] = 'Missing: ' . lcfirst( $slim_why ) . ' and no fallback logo is set.';
 	}
 
 	$user = empty( $person['user_id'] ) ? false : get_userdata( (int) $person['user_id'] );
